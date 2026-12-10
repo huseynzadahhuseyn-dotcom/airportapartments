@@ -7831,6 +7831,11 @@ button,
   opacity: 0.92;
 }
 
+.reviews-google-link-wrap {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
 /* —— Cookie banner (compact) —— */
 .cookie-banner {
   position: fixed;
