@@ -5,10 +5,18 @@
       (function () {
         try {
           var k = "site_lang";
-          var s = (localStorage.getItem(k) || "en").trim().toLowerCase();
+          var s = "";
+          try {
+            var q = new URLSearchParams(window.location.search).get("lang");
+            if (q) s = String(q).trim().toLowerCase();
+          } catch (e0) {}
+          if (!s) s = (localStorage.getItem(k) || "en").trim().toLowerCase();
           if (s === "ar") s = "en";
           var ok = s === "en" || s === "az" || s === "tr" || s === "ru";
           if (!ok) s = "en";
+          try {
+            localStorage.setItem(k, s);
+          } catch (e1) {}
           document.documentElement.lang = s;
           document.documentElement.setAttribute("dir", "ltr");
         } catch (e) {}

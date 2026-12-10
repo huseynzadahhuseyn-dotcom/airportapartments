@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://apartmentsnearbakuairport.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apartmentsnearbakuairport.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="az" href="https://apartmentsnearbakuairport.com/?lang=az" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://apartmentsnearbakuairport.com/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://apartmentsnearbakuairport.com/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apartmentsnearbakuairport.com/?lang=en" />
+  </url>
+  <url>
+    <loc>https://apartmentsnearbakuairport.com/payment-methods.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://apartmentsnearbakuairport.com/payment-methods.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="az" href="https://apartmentsnearbakuairport.com/payment-methods.html?lang=az" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://apartmentsnearbakuairport.com/payment-methods.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://apartmentsnearbakuairport.com/payment-methods.html?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://apartmentsnearbakuairport.com/payment-methods.html?lang=en" />
+  </url>
+  <url>
+    <loc>https://apartmentsnearbakuairport.com/apartment-detail.html?apt=airport-studio-gyd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://apartmentsnearbakuairport.com/apartment-detail.html?apt=layover-studio-gyd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://apartmentsnearbakuairport.com/apartment-detail.html?apt=premium-apartment-gyd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://apartmentsnearbakuairport.com/apartment-detail.html?apt=family-apartment-gyd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://apartmentsnearbakuairport.com/apartment-detail.html?apt=horizon-apartment-gyd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://apartmentsnearbakuairport.com/apartment-detail.html?apt=villa-2br-gyd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

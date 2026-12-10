@@ -22,7 +22,23 @@
     return DEFAULT_LANG;
   }
 
+  function langFromQuery() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var q = params.get("lang");
+      if (q) return normalizeStoredLang(q);
+    } catch (e) {}
+    return "";
+  }
+
   function getLang() {
+    var fromQuery = langFromQuery();
+    if (fromQuery) {
+      try {
+        localStorage.setItem(STORAGE_KEY, fromQuery);
+      } catch (e0) {}
+      return fromQuery;
+    }
     try {
       var s = localStorage.getItem(STORAGE_KEY);
       if (s) {
@@ -39,6 +55,14 @@
     return DEFAULT_LANG;
   }
 
+  function syncLangInUrl(lang) {
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
   function setLang(lang) {
     var l = normalizeStoredLang(lang);
     if (SUPPORTED.indexOf(l) === -1) l = DEFAULT_LANG;
@@ -48,6 +72,7 @@
     } catch (e) {}
     document.documentElement.setAttribute("lang", l);
     document.documentElement.setAttribute("dir", "ltr");
+    syncLangInUrl(l);
   }
 
   function interpolate(str, vars) {
@@ -86,21 +111,21 @@
 
     setMeta("og-title", "content", ogTitle);
     setMeta("og-desc", "content", ogDesc);
-    setMeta("og-url", "content", base);
+    setMeta("og-url", "content", base.split("?")[0]);
     setMeta("tw-title", "content", ogTitle);
     setMeta("tw-desc", "content", ogDesc);
 
     var siteName = document.getElementById("og-site-name");
     if (siteName) siteName.setAttribute("content", t("logo_text_fallback") || "Airport Apartments");
 
+    var ogDefault = t("og_image_default") || "https://i.postimg.cc/nrdy5s9F/1.png";
+    if (ogDefault === "og_image_default") {
+      ogDefault = "https://i.postimg.cc/nrdy5s9F/1.png";
+    }
     var ogImg = document.getElementById("og-image");
-    if (ogImg && !ogImg.getAttribute("content")) {
-      ogImg.setAttribute("content", base.replace(/\/$/, "") + "/images/logo.svg");
-    }
+    if (ogImg) ogImg.setAttribute("content", ogDefault);
     var twImg = document.getElementById("tw-image");
-    if (twImg && !twImg.getAttribute("content")) {
-      twImg.setAttribute("content", base.replace(/\/$/, "") + "/images/logo.svg");
-    }
+    if (twImg) twImg.setAttribute("content", ogDefault);
 
     var localeMap = { en: "en_US", az: "az_AZ", tr: "tr_TR", ru: "ru_RU" };
     var ogLoc = document.getElementById("og-locale");

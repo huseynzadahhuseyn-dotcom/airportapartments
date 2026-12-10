@@ -53,12 +53,25 @@ for (const filePath of files) {
   }
 }
 
+/** Final photographs the owner will upload later — referenced in config, not required yet. */
+const optionalPending = new Set(["hero.jpg"]);
+
 const missing = [];
+const pending = [];
 for (const rel of needed) {
   const full = path.join(imagesDir, rel);
   if (!fs.existsSync(full) || !fs.statSync(full).isFile()) {
-    missing.push("/images/" + rel);
+    if (optionalPending.has(rel)) {
+      pending.push("/images/" + rel);
+    } else {
+      missing.push("/images/" + rel);
+    }
   }
+}
+
+if (pending.length) {
+  console.warn("verify-site-images: optional pending uploads (OK until photos are added):");
+  pending.sort().forEach((p) => console.warn(" ", p));
 }
 
 if (missing.length) {

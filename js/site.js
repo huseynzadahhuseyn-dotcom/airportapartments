@@ -1,7 +1,12 @@
 /**
- * WhatsApp links: unified booking text from `whatsapp_message` (all locales).
- * - `data-wa-prefill` — uses `data-wa-body` if set, else `whatsapp_message`.
- * - `data-wa-full-key` — legacy attribute; href still uses `whatsapp_message` so every CTA matches.
+ * WhatsApp links — primary channel (+994 50 658 17 18).
+ *
+ * - `data-wa-full-key` → full message from that i18n key (tours, transfer, services)
+ * - `data-wa-prefill` + optional `data-wa-suffix-key` → apartment reservation base + suffix
+ * - `data-wa-prefill` + `data-wa-intent="general"` → general inquiry message
+ * - `data-wa-body` → exact body override (highest priority when set with prefill)
+ *
+ * Never promises complimentary transfer in templates.
  */
 (function () {
   "use strict";
@@ -12,32 +17,71 @@
     return encodeURIComponent(text || "");
   }
 
-  function defaultWhatsAppText() {
+  function i18nText(key) {
+    if (!key) return "";
     if (window.I18N && typeof window.I18N.t === "function") {
-      return window.I18N.t("whatsapp_message") || "";
+      var v = window.I18N.t(key);
+      if (v && v !== key) return v;
     }
     return "";
   }
 
-  function applyWaLinks() {
-    var fallback = defaultWhatsAppText();
+  function apartmentReservationBase() {
+    return (
+      i18nText("whatsapp_message_apartment") ||
+      i18nText("whatsapp_message") ||
+      ""
+    );
+  }
 
+  function generalInquiryMessage() {
+    return (
+      i18nText("whatsapp_message_general") ||
+      i18nText("whatsapp_message") ||
+      ""
+    );
+  }
+
+  function applyWaLinks() {
     document.querySelectorAll("a[data-wa-full-key]").forEach(function (a) {
-      var body = fallback;
+      var key = a.getAttribute("data-wa-full-key");
+      var body = i18nText(key) || apartmentReservationBase();
       a.setAttribute("href", WA_BASE + "?text=" + encode(body));
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
     });
 
     document.querySelectorAll("a[data-wa-prefill]").forEach(function (a) {
       if (a.hasAttribute("data-wa-full-key")) return;
+
       var bodyOnly = a.getAttribute("data-wa-body");
-      var msg =
-        bodyOnly !== null && bodyOnly !== ""
-          ? bodyOnly
-          : fallback;
+      var intent = (a.getAttribute("data-wa-intent") || "").trim().toLowerCase();
+      var msg;
+
+      if (bodyOnly !== null && bodyOnly !== "") {
+        msg = bodyOnly;
+      } else if (intent === "general") {
+        msg = generalInquiryMessage();
+      } else if (intent === "transfer") {
+        msg = i18nText("wa_svc_transfer") || generalInquiryMessage();
+      } else {
+        msg = apartmentReservationBase();
+        var suffixKey = a.getAttribute("data-wa-suffix-key");
+        if (suffixKey) {
+          var suffix = i18nText(suffixKey);
+          if (suffix) msg = String(msg).replace(/\s+$/, "") + suffix;
+        }
+      }
+
       a.setAttribute("href", WA_BASE + "?text=" + encode(msg));
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
     });
   }
 
   window.applyWhatsAppLinks = applyWaLinks;
   window.addEventListener("i18n:applied", applyWaLinks);
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.I18N) applyWaLinks();
+  });
 })();

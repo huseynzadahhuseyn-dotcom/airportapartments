@@ -8,7 +8,7 @@
  * - Set `airbnbUrl` or `bookingUrl` to "" to hide that button on the card.
  * - `coverImage`: optional full path e.g. "/images/cozy-01.jpg" — shown first in the slider.
  * - `priceOnRequest`: true → shows "Price on request" instead of from-price.
- * - `freeAirportTransfer`: false → hides the green "Free airport transfer" badge on the card image (default: true).
+ * - `freeAirportTransfer`: false → hides the transfer badge on the card image (default: true). Prefer wording that does not promise free transfer.
  * - `airportDistanceKey`: i18n key; add matching strings in locales/en.json (and az, tr, ru).
  */
 (function () {

@@ -575,7 +575,11 @@
           body.appendChild(topInfo);
         }
 
-        body.appendChild(el("h3", "apt-booking-title", { text: apt.plainTitle }));
+        if (apt.titleKey) {
+          body.appendChild(el("h3", "apt-booking-title", { "data-i18n": apt.titleKey }));
+        } else {
+          body.appendChild(el("h3", "apt-booking-title", { text: apt.plainTitle }));
+        }
 
         if (apt.cardDistanceKey && !standardHomePlain) {
           var distPlain = el("p", "apt-booking-distance-label");
@@ -583,11 +587,21 @@
           body.appendChild(distPlain);
         }
 
-        body.appendChild(el("p", "apt-booking-desc", { text: apt.plainDesc }));
+        if (apt.descriptionKey) {
+          body.appendChild(el("p", "apt-booking-desc", { "data-i18n": apt.descriptionKey }));
+        } else {
+          body.appendChild(el("p", "apt-booking-desc", { text: apt.plainDesc }));
+        }
 
         var guestsRowP = el("div", "apt-booking-guests");
         guestsRowP.appendChild(el("span", "apt-booking-guests-ic", { "aria-hidden": "true", text: "👥" }));
-        guestsRowP.appendChild(el("span", "apt-booking-guests-text", { text: apt.plainGuests }));
+        if (apt.guestsKey) {
+          var gSpanP = el("span", "apt-booking-guests-text");
+          gSpanP.setAttribute("data-i18n", apt.guestsKey);
+          guestsRowP.appendChild(gSpanP);
+        } else {
+          guestsRowP.appendChild(el("span", "apt-booking-guests-text", { text: apt.plainGuests }));
+        }
         body.appendChild(guestsRowP);
 
         body.appendChild(
