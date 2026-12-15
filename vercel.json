@@ -324,17 +324,6 @@
       "permanent": true
     },
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.apartmentsnearbakuairport.com"
-        }
-      ],
-      "destination": "https://apartmentsnearbakuairport.com/:path*",
-      "permanent": true
-    },
-    {
       "source": "/",
       "has": [
         {
