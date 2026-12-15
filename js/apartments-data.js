@@ -87,8 +87,6 @@
 
   /** Horizon Apartment — `js/horizon-apartment-images.js` or local `horizon-*`. */
   var HORIZON_APARTMENT_LEGACY = [
-    "/images/horizon-01.jpg",
-    "/images/horizon-02.jpg",
     "/images/horizon-03.jpg",
     "/images/horizon-04.jpg",
     "/images/horizon-05.jpg",

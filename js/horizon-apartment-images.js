@@ -6,16 +6,16 @@
   "use strict";
 
   window.HORIZON_APARTMENT_IMAGE_URLS = [
-    "/images/horizon-01.jpg",
-    "/images/horizon-02.jpg).jpg",
-    "/images/horizon-03.jpg).jpg",
-    "/images/horizon-04.jpg).jpg",
-    "/images/horizon-05.jpg).jpg",
-    "/images/horizon-06.jpg).jpg",
-    "/images/horizon-07.jpg).jpg",
+    "/images/horizon-03.jpg",
+    "/images/horizon-04.jpg",
+    "/images/horizon-05.jpg",
+    "/images/horizon-06.jpg",
+    "/images/horizon-07.jpg",
     "/images/horizon-08.jpg",
-    "/images/horizon-09.jpg).jpg",
-    "/images/horizon-10.jpg).jpg",
-    "/images/horizon-11.jpg).jpg",
+    "/images/horizon-09.jpg",
+    "/images/horizon-10.jpg",
+    "/images/horizon-11.jpg",
+    "/images/horizon-12.jpg",
+    "/images/horizon-13.jpg",
   ];
 })();
