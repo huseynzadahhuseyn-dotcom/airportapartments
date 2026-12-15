@@ -7995,3 +7995,58 @@ body.has-cookie-banner {
     max-height: 16rem;
   }
 }
+
+/* Sticky WhatsApp + header email (conversion) */
+.header-email {
+  display: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #4b5563);
+  text-decoration: none;
+  white-space: nowrap;
+  margin-inline-end: 0.5rem;
+}
+
+.header-email:hover {
+  color: var(--color-primary, #0d6b5c);
+  text-decoration: underline;
+}
+
+@media (min-width: 900px) {
+  .header-email {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.sticky-wa {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1000002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sticky-wa:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  color: #fff;
+}
+
+.sticky-wa svg {
+  display: block;
+}
+
+.contact-email-cta {
+  margin-top: 0.5rem;
+}

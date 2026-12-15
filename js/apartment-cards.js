@@ -521,16 +521,7 @@
       var hbList = Array.isArray(apt.heroBadges) && apt.heroBadges.length ? apt.heroBadges : [];
       var showTransfer = apt.cardFreeTransfer !== false;
 
-      if (standardHomePlain) {
-        var stdCol = el("div", "apt-booking-hero-badges-col");
-        var stdKeys = ["apt_card_badge_pickup", "apt_card_badge_breakfast", "apt_card_badge_cuisine"];
-        for (var sk = 0; sk < stdKeys.length; sk++) {
-          var stdBadge = el("span", "apt-booking-mini-badge apt-booking-mini-badge--i18n");
-          stdBadge.setAttribute("data-i18n", stdKeys[sk]);
-          stdCol.appendChild(stdBadge);
-        }
-        heroBtn.appendChild(stdCol);
-      } else if (hbList.length) {
+      if (hbList.length && !standardHomePlain) {
         var badgeCol = el("div", "apt-booking-hero-badges-col");
         if (showTransfer) {
           badgeCol.appendChild(buildTransferBadge(true));
@@ -564,17 +555,6 @@
       var body = el("div", "apt-booking-body");
 
       if (apt._plain) {
-        if (standardHomePlain) {
-          var topInfo = el("div", "apt-booking-top-info");
-          var topCar = el("p", "apt-booking-top-info__line");
-          topCar.setAttribute("data-i18n", "apt_card_top_car_5min");
-          var topWalk = el("p", "apt-booking-top-info__line");
-          topWalk.setAttribute("data-i18n", "apt_card_top_walk_25min");
-          topInfo.appendChild(topCar);
-          topInfo.appendChild(topWalk);
-          body.appendChild(topInfo);
-        }
-
         if (apt.titleKey) {
           body.appendChild(el("h3", "apt-booking-title", { "data-i18n": apt.titleKey }));
         } else {
@@ -604,14 +584,13 @@
         }
         body.appendChild(guestsRowP);
 
-        body.appendChild(
-          el(
-            "div",
-            "apt-booking-price apt-booking-price--plain" +
-              (isBookPreviewGrid ? " apt-booking-price--promo" : ""),
-            { text: apt.plainPrice }
-          )
+        var priceEl = el(
+          "div",
+          "apt-booking-price apt-booking-price--plain" +
+            (isBookPreviewGrid ? " apt-booking-price--promo" : "")
         );
+        priceEl.setAttribute("data-i18n", "apt_card_ask_price");
+        body.appendChild(priceEl);
 
         if (apt.otaTextButtons === true) {
           appendPlainOtaTextButtonRow(body, bookingUrl, airbnbUrl);

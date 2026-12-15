@@ -3,6 +3,13 @@
   "private": true,
   "scripts": {
     "sync-images": "node scripts/sync-public-images.js",
-    "verify-images": "node scripts/verify-site-images.js"
+    "verify-images": "node scripts/verify-site-images.js",
+    "build": "node scripts/prerender.mjs",
+    "prerender": "node scripts/prerender.mjs",
+    "localize-images": "node scripts/localize-images.mjs"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "sharp": "^0.35.6"
   }
 }

@@ -77,13 +77,13 @@
 
   /** Booking.com property links (short URLs; add tracking params in `apartment-listings-config` if needed). */
   var BOOKING_HOUSE_NEAR_EXPO_CENTER =
-    "https://www.booking.com/hotel/az/house-near-airport-and-baku-expo-center.ru.html?label=gen173bo-10CAsoEUInaG91c2UtbmVhci1haXJwb3J0LWFuZC1iYWt1LWV4cG8tY2VudGVySDNYA2gRiAEBmAEzuAEXyAEM2AED6AEB-AEBiAIBmAIGqAIBuALuxLnOBsACAdICJDMyMDY4ZGMyLTUyZTEtNDRjNC1iMzNiLWY3OTY5NTJjMGNmZtgCAeACAQ&sid=050bd510d0756cc961ebf1977517a667&dist=0&group_adults=2&group_children=0&no_rooms=1&sb_price_type=total&type=total&";
+    "https://www.booking.com/hotel/az/house-near-airport-and-baku-expo-center.html";
 
   var BOOKING_FIVE_MINUTE_FROM_AIRPORT =
-    "https://www.booking.com/hotel/az/5-minute-from-airport.en-gb.html";
+    "https://www.booking.com/hotel/az/5-minute-from-airport.html";
 
   var BOOKING_HOUSE_NEAR_BOS =
-    "https://www.booking.com/hotel/az/house-near-baku-airport-and-bos.ru.html";
+    "https://www.booking.com/hotel/az/house-near-baku-airport-and-bos.html";
 
   /** Horizon Apartment — `js/horizon-apartment-images.js` or local `horizon-*`. */
   var HORIZON_APARTMENT_LEGACY = [

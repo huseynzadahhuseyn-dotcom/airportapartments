@@ -198,9 +198,18 @@
     setThumbActive(initial);
   }
 
-  function render() {
+  function aptIdFromPage() {
     var params = new URLSearchParams(window.location.search);
     var id = (params.get("apt") || "").trim();
+    if (id) return id;
+    var root = document.documentElement;
+    id = (root.getAttribute("data-apt-card-id") || "").trim();
+    if (id) return id;
+    return (root.getAttribute("data-apt-legacy-id") || "").trim();
+  }
+
+  function render() {
+    var id = aptIdFromPage();
     var errEl = document.getElementById("apt-detail-error");
     var contentEl = document.getElementById("apt-detail-content");
     var titleEl = document.getElementById("apt-detail-title");
@@ -214,23 +223,28 @@
     if (!contentEl || !errEl) return;
 
     var apt = id ? findApt(id) : null;
-    if (!apt) {
+    function showMissing() {
+      if (!errEl.querySelector("h1")) {
+        var h = document.createElement("h1");
+        h.setAttribute("data-i18n", "apt_not_found_title");
+        errEl.querySelector(".apt-detail-inner").insertBefore(h, errEl.querySelector(".apt-detail-inner").firstChild);
+      }
       errEl.hidden = false;
       contentEl.hidden = true;
       if (window.I18N && typeof window.I18N.apply === "function") {
         window.I18N.apply(errEl);
       }
+    }
+
+    if (!apt) {
+      showMissing();
       return;
     }
 
     var pool = window.SITE_GALLERY_IMAGES || window.POSTIMG_GALLERY_IMAGES || [];
     var urls = slideUrls(apt, pool);
     if (!urls.length) {
-      errEl.hidden = false;
-      contentEl.hidden = true;
-      if (window.I18N && typeof window.I18N.apply === "function") {
-        window.I18N.apply(errEl);
-      }
+      showMissing();
       return;
     }
 
@@ -240,14 +254,16 @@
     if (apt._plain) {
       if (titleEl) {
         titleEl.removeAttribute("data-i18n");
-        titleEl.textContent = apt.plainTitle;
+        titleEl.textContent =
+          apt.titleKey && window.I18N ? window.I18N.t(apt.titleKey) : apt.plainTitle;
       }
       if (descEl) {
         descEl.removeAttribute("data-i18n");
-        descEl.textContent = apt.plainDesc;
+        descEl.textContent =
+          apt.descriptionKey && window.I18N ? window.I18N.t(apt.descriptionKey) : apt.plainDesc;
       }
       if (priceEl) {
-        priceEl.textContent = apt.plainPrice;
+        priceEl.textContent = window.I18N ? window.I18N.t("apt_card_ask_price") : "";
       }
     } else {
       if (titleEl) {

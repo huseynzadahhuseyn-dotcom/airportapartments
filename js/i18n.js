@@ -22,6 +22,23 @@
     return DEFAULT_LANG;
   }
 
+  function langFromPath() {
+    try {
+      var path = window.location.pathname || "";
+      var m = path.match(/^\/(en|az|ru|tr)(\/|$)/);
+      if (m) return normalizeStoredLang(m[1]);
+    } catch (e0) {}
+    return "";
+  }
+
+  function hasPathLangPrefix() {
+    try {
+      return /^\/(en|az|ru|tr)(\/|$)/.test(window.location.pathname || "");
+    } catch (e1) {
+      return false;
+    }
+  }
+
   function langFromQuery() {
     try {
       var params = new URLSearchParams(window.location.search || "");
@@ -32,35 +49,26 @@
   }
 
   function getLang() {
-    var fromQuery = langFromQuery();
-    if (fromQuery) {
-      try {
-        localStorage.setItem(STORAGE_KEY, fromQuery);
-      } catch (e0) {}
-      return fromQuery;
-    }
+    var path = "/";
     try {
-      var s = localStorage.getItem(STORAGE_KEY);
-      if (s) {
-        var raw = String(s).trim().toLowerCase();
-        var n = normalizeStoredLang(s);
-        if (n !== raw) {
-          try {
-            localStorage.setItem(STORAGE_KEY, n);
-          } catch (e2) {}
-        }
-        return n;
-      }
-    } catch (e) {}
-    return DEFAULT_LANG;
+      path = window.location.pathname || "/";
+    } catch (ePath) {}
+    var prefixed = path.match(/^\/(az|ru|tr)(\/|$)/);
+    if (prefixed) {
+      try {
+        localStorage.setItem(STORAGE_KEY, prefixed[1]);
+      } catch (eP) {}
+      return prefixed[1];
+    }
+    if (/^\/en(\/|$)/.test(path)) return "en";
+    try {
+      localStorage.setItem(STORAGE_KEY, "en");
+    } catch (eEn) {}
+    return "en";
   }
 
-  function syncLangInUrl(lang) {
-    try {
-      var url = new URL(window.location.href);
-      url.searchParams.set("lang", lang);
-      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
-    } catch (e) {}
+  function syncLangInUrl() {
+    /* Language lives in the path (/ , /az/ , /ru/ , /tr/), not ?lang=. */
   }
 
   function setLang(lang) {
@@ -73,6 +81,10 @@
     document.documentElement.setAttribute("lang", l);
     document.documentElement.setAttribute("dir", "ltr");
     syncLangInUrl(l);
+  }
+
+  function localeFetchUrl(lang) {
+    return "/locales/" + encodeURIComponent(lang) + ".json";
   }
 
   function interpolate(str, vars) {
@@ -118,9 +130,9 @@
     var siteName = document.getElementById("og-site-name");
     if (siteName) siteName.setAttribute("content", t("logo_text_fallback") || "Airport Apartments");
 
-    var ogDefault = t("og_image_default") || "https://i.postimg.cc/nrdy5s9F/1.png";
+    var ogDefault = t("og_image_default") || "/images/avia-01.jpg";
     if (ogDefault === "og_image_default") {
-      ogDefault = "https://i.postimg.cc/nrdy5s9F/1.png";
+      ogDefault = "/images/avia-01.jpg";
     }
     var ogImg = document.getElementById("og-image");
     if (ogImg) ogImg.setAttribute("content", ogDefault);
@@ -139,12 +151,13 @@
       var key = el.getAttribute("data-i18n");
       if (!key) return;
       var val = t(key);
+      if (val === "") return;
       if (el.tagName === "IMG") {
         el.setAttribute("alt", val);
         return;
       }
       if (el.getAttribute("data-i18n-html") === "true") {
-        el.innerHTML = val;
+        if (val) el.innerHTML = val;
       } else {
         el.textContent = val;
       }
@@ -152,17 +165,26 @@
 
     scope.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-aria-label");
-      if (key) el.setAttribute("aria-label", t(key));
+      if (key) {
+        var v = t(key);
+        if (v && v !== key) el.setAttribute("aria-label", v);
+      }
     });
 
     scope.querySelectorAll("[data-i18n-title]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-title");
-      if (key) el.setAttribute("title", t(key));
+      if (key) {
+        var v = t(key);
+        if (v && v !== key) el.setAttribute("title", v);
+      }
     });
 
     scope.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-placeholder");
-      if (key) el.setAttribute("placeholder", t(key));
+      if (key) {
+        var v = t(key);
+        if (v && v !== key) el.setAttribute("placeholder", v);
+      }
     });
   }
 
@@ -172,6 +194,11 @@
       var on = l === currentLang;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.classList.toggle("lang-btn-active", on);
+      if (on) {
+        btn.setAttribute("aria-current", "page");
+      } else {
+        btn.removeAttribute("aria-current");
+      }
     });
   }
 
@@ -190,17 +217,28 @@
     window.dispatchEvent(new CustomEvent("i18n:applied", { detail: { lang: currentLang } }));
   }
 
+  function mergeBundles(enBase, overlay) {
+    var merged = Object.assign({}, enBase || {});
+    if (overlay) {
+      Object.keys(overlay).forEach(function (k) {
+        var v = overlay[k];
+        if (v != null && v !== "") merged[k] = v;
+      });
+    }
+    return merged;
+  }
+
   function loadBundle(lang) {
     var target = normalizeStoredLang(lang);
     if (SUPPORTED.indexOf(target) === -1) target = DEFAULT_LANG;
 
     function finish(enBase, overlay) {
-      bundle = Object.assign({}, enBase || {}, overlay || {});
+      bundle = mergeBundles(enBase, overlay);
       setLang(target);
       applyAll();
     }
 
-    return fetch("locales/en.json", { credentials: "same-origin" })
+    return fetch(localeFetchUrl("en"), { credentials: "same-origin" })
       .then(function (r) {
         if (!r.ok) throw new Error("en");
         return r.json();
@@ -210,7 +248,7 @@
           finish(enBase, {});
           return;
         }
-        return fetch("locales/" + target + ".json", { credentials: "same-origin" })
+        return fetch(localeFetchUrl(target), { credentials: "same-origin" })
           .then(function (r) {
             if (!r.ok) throw new Error(target);
             return r.json();
@@ -229,14 +267,28 @@
       });
   }
 
+  function switchLangPath(targetLang) {
+    var path = window.location.pathname || "/";
+    var hash = window.location.hash || "";
+    var lang = normalizeStoredLang(targetLang);
+    var stripped = path.replace(/^\/(en|az|ru|tr)(?=\/|$)/, "") || "/";
+    if (stripped.charAt(0) !== "/") stripped = "/" + stripped;
+    if (stripped === "/index.html") stripped = "/";
+    var dest = lang === "en" ? stripped : "/" + lang + (stripped === "/" ? "/" : stripped);
+    dest = dest.replace(/\/{2,}/g, "/");
+    if (dest.charAt(dest.length - 1) !== "/" && dest.indexOf(".") === -1) dest += "/";
+    window.location.href = dest + hash;
+  }
+
   function initLangSwitchers() {
     document.querySelectorAll(".lang-btn[data-set-lang]").forEach(function (btn) {
+      if (btn.tagName === "A") return;
       btn.addEventListener("click", function () {
         var l = btn.getAttribute("data-set-lang");
         if (!l) return;
         var next = normalizeStoredLang(l);
         if (next === currentLang) return;
-        loadBundle(next);
+        switchLangPath(next);
       });
     });
   }
@@ -254,6 +306,11 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initLangSwitchers();
-    loadBundle(getLang());
+    var initial = getLang();
+    if (hasPathLangPrefix()) {
+      loadBundle(initial);
+    } else {
+      loadBundle(initial);
+    }
   });
 })();

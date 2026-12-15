@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  var STRATEGY = "remote";
+  var STRATEGY = "local";
   if (typeof window !== "undefined" && window.SITE_APARTMENT_IMAGE_STRATEGY_INIT) {
     var init = String(window.SITE_APARTMENT_IMAGE_STRATEGY_INIT).toLowerCase();
     if (init === "local" || init === "remote") STRATEGY = init;

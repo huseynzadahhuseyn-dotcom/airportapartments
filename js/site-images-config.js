@@ -9,12 +9,10 @@
   var SITE_IMAGES = {
     placeholder: "/images/placeholder.svg",
     hero: {
-      /** Final photo path — swap this when you upload the real hero photograph. */
       src: "/images/hero.jpg",
-      /** Attractive stand-in used when hero.src is missing or fails to load. */
       placeholder: "/images/hero-placeholder.svg",
-      width: 1200,
-      height: 1500,
+      width: 1024,
+      height: 768,
       altKey: "hero_image_alt",
     },
   };

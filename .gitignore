@@ -1,4 +1,5 @@
 node_modules/
+dist/
 .vercel/
 
 # Do not ignore /images/ or /public/images/ — static hosts serve /images/* from repo-root `images/`; keep assets committed there.

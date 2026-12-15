@@ -1,3 +1,874 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/payment-methods",
+      "destination": "/payment-methods/",
+      "permanent": true
+    },
+    {
+      "source": "/en/payment-methods/",
+      "destination": "/payment-methods/",
+      "permanent": true
+    },
+    {
+      "source": "/en/airport-studio-baku-airport",
+      "destination": "/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/airport-studio-baku-airport/",
+      "destination": "/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-studio-baku-airport",
+      "destination": "/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/airport-studio-baku-airport/",
+      "destination": "/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/airport-studio-baku-airport",
+      "destination": "/az/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/airport-studio-baku-airport/",
+      "destination": "/az/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/airport-studio-baku-airport",
+      "destination": "/ru/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/airport-studio-baku-airport/",
+      "destination": "/ru/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/airport-studio-baku-airport",
+      "destination": "/tr/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/airport-studio-baku-airport/",
+      "destination": "/tr/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/layover-studio-baku-airport",
+      "destination": "/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/layover-studio-baku-airport/",
+      "destination": "/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/layover-studio-baku-airport",
+      "destination": "/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/layover-studio-baku-airport/",
+      "destination": "/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/layover-studio-baku-airport",
+      "destination": "/az/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/layover-studio-baku-airport/",
+      "destination": "/az/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/layover-studio-baku-airport",
+      "destination": "/ru/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/layover-studio-baku-airport/",
+      "destination": "/ru/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/layover-studio-baku-airport",
+      "destination": "/tr/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/layover-studio-baku-airport/",
+      "destination": "/tr/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/premium-apartment-baku-airport",
+      "destination": "/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/premium-apartment-baku-airport/",
+      "destination": "/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/premium-apartment-baku-airport",
+      "destination": "/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/premium-apartment-baku-airport/",
+      "destination": "/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/premium-apartment-baku-airport",
+      "destination": "/az/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/premium-apartment-baku-airport/",
+      "destination": "/az/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/premium-apartment-baku-airport",
+      "destination": "/ru/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/premium-apartment-baku-airport/",
+      "destination": "/ru/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/premium-apartment-baku-airport",
+      "destination": "/tr/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/premium-apartment-baku-airport/",
+      "destination": "/tr/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/family-apartment-2-bedroom-baku-airport",
+      "destination": "/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/family-apartment-2-bedroom-baku-airport/",
+      "destination": "/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/family-apartment-2-bedroom-baku-airport",
+      "destination": "/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/family-apartment-2-bedroom-baku-airport/",
+      "destination": "/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/family-apartment-2-bedroom-baku-airport",
+      "destination": "/az/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/family-apartment-2-bedroom-baku-airport/",
+      "destination": "/az/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/family-apartment-2-bedroom-baku-airport",
+      "destination": "/ru/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/family-apartment-2-bedroom-baku-airport/",
+      "destination": "/ru/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/family-apartment-2-bedroom-baku-airport",
+      "destination": "/tr/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/family-apartment-2-bedroom-baku-airport/",
+      "destination": "/tr/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/modern-apartment-baku-airport",
+      "destination": "/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/modern-apartment-baku-airport/",
+      "destination": "/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/modern-apartment-baku-airport",
+      "destination": "/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/modern-apartment-baku-airport/",
+      "destination": "/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/modern-apartment-baku-airport",
+      "destination": "/az/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/modern-apartment-baku-airport/",
+      "destination": "/az/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/modern-apartment-baku-airport",
+      "destination": "/ru/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/modern-apartment-baku-airport/",
+      "destination": "/ru/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/modern-apartment-baku-airport",
+      "destination": "/tr/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/modern-apartment-baku-airport/",
+      "destination": "/tr/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/2-bedroom-villa-baku-airport",
+      "destination": "/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/en/2-bedroom-villa-baku-airport/",
+      "destination": "/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/2-bedroom-villa-baku-airport",
+      "destination": "/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/2-bedroom-villa-baku-airport/",
+      "destination": "/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/2-bedroom-villa-baku-airport",
+      "destination": "/az/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/az/2-bedroom-villa-baku-airport/",
+      "destination": "/az/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/2-bedroom-villa-baku-airport",
+      "destination": "/ru/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/2-bedroom-villa-baku-airport/",
+      "destination": "/ru/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/2-bedroom-villa-baku-airport",
+      "destination": "/tr/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/2-bedroom-villa-baku-airport/",
+      "destination": "/tr/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.apartmentsnearbakuairport.com"
+        }
+      ],
+      "destination": "https://apartmentsnearbakuairport.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ],
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ],
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-methods.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/payment-methods/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-methods.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/payment-methods/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-methods.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/payment-methods/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-methods.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ],
+      "destination": "/tr/payment-methods/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-methods.html",
+      "destination": "/payment-methods/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "airport-studio-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "airport-studio-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "airport-studio-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ],
+      "destination": "/tr/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "airport-studio-gyd"
+        }
+      ],
+      "destination": "/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "avia"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "avia"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "avia"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ],
+      "destination": "/tr/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "avia"
+        }
+      ],
+      "destination": "/apartments/airport-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "layover-studio-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "layover-studio-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "destination": "/ru/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "layover-studio-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "tr"
+        }
+      ],
+      "destination": "/tr/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "layover-studio-gyd"
+        }
+      ],
+      "destination": "/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "layover"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "layover"
+        }
+      ],
+      "destination": "/apartments/layover-studio-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "premium-apartment-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "premium-apartment-gyd"
+        }
+      ],
+      "destination": "/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "bina"
+        }
+      ],
+      "destination": "/apartments/premium-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "family-apartment-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "family-apartment-gyd"
+        }
+      ],
+      "destination": "/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "airport-family-apartment-2-bedroom"
+        }
+      ],
+      "destination": "/apartments/family-apartment-2-bedroom-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "horizon-apartment-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "horizon-apartment-gyd"
+        }
+      ],
+      "destination": "/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "horizon"
+        }
+      ],
+      "destination": "/apartments/modern-apartment-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "villa-2br-gyd"
+        },
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "az"
+        }
+      ],
+      "destination": "/az/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "villa-2br-gyd"
+        }
+      ],
+      "destination": "/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "apt",
+          "value": "premium-villa-2-bedroom"
+        }
+      ],
+      "destination": "/apartments/2-bedroom-villa-baku-airport/",
+      "permanent": true
+    },
+    {
+      "source": "/apartment-detail.html",
+      "destination": "/en/",
+      "permanent": true
+    }
+  ]
 }

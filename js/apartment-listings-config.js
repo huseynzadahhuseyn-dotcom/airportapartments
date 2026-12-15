@@ -22,7 +22,7 @@
       priceOnRequest: false,
       coverImage: "",
       airbnbUrl: "https://www.airbnb.com/h/aviaapartmentz",
-      bookingUrl: "https://www.booking.com/hotel/az/5-minute-from-airport.en-gb.html",
+      bookingUrl: "https://www.booking.com/hotel/az/5-minute-from-airport.html",
       telegramUrl: DEFAULT_TELEGRAM,
     },
     bina: {
@@ -30,7 +30,7 @@
       priceOnRequest: false,
       coverImage: "",
       airbnbUrl: "https://www.airbnb.com/h/binaairport",
-      bookingUrl: "https://www.booking.com/hotel/az/house-near-baku-airport-and-bos.ru.html",
+      bookingUrl: "https://www.booking.com/hotel/az/house-near-baku-airport-and-bos.html",
       telegramUrl: DEFAULT_TELEGRAM,
     },
     horizon: {
@@ -39,7 +39,7 @@
       coverImage: "",
       airbnbUrl: "",
       bookingUrl:
-        "https://www.booking.com/hotel/az/house-near-airport-and-baku-expo-center.ru.html?label=gen173bo-10CAsoEUInaG91c2UtbmVhci1haXJwb3J0LWFuZC1iYWt1LWV4cG8tY2VudGVySDNYA2gRiAEBmAEzuAEXyAEM2AED6AEB-AEBiAIBmAIGqAIBuALuxLnOBsACAdICJDMyMDY4ZGMyLTUyZTEtNDRjNC1iMzNiLWY3OTY5NTJjMGNmZtgCAeACAQ&sid=050bd510d0756cc961ebf1977517a667&dist=0&group_adults=2&group_children=0&no_rooms=1&sb_price_type=total&type=total&",
+        "https://www.booking.com/hotel/az/house-near-airport-and-baku-expo-center.html",
       telegramUrl: DEFAULT_TELEGRAM,
     },
     layover: {
@@ -47,7 +47,7 @@
       priceOnRequest: false,
       coverImage: "",
       airbnbUrl: "",
-      bookingUrl: "https://www.booking.com/hotel/az/5-minute-from-airport.en-gb.html",
+      bookingUrl: "https://www.booking.com/hotel/az/5-minute-from-airport.html",
       telegramUrl: DEFAULT_TELEGRAM,
     },
     "premium-villa-2-bedroom": {

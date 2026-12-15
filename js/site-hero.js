@@ -59,7 +59,22 @@
       img.src = src;
     }
 
-    /* Decorative stand-in first — never a broken icon. Real photo only when hero.jpg loads. */
+    var existing = img.getAttribute("src") || "";
+    if (existing && existing !== placeholder) {
+      img.onload = function () {
+        img.removeAttribute("hidden");
+        if (fallback) fallback.setAttribute("hidden", "");
+        frame.classList.add("hero-media--photo");
+        frame.classList.remove("hero-media--placeholder");
+      };
+      img.onerror = function () {
+        showFallback();
+      };
+      if (img.complete && img.naturalWidth > 0) {
+        img.onload();
+      }
+      return;
+    }
     showFallback();
     if (preferred && preferred !== placeholder) {
       showPhoto(preferred, true);
